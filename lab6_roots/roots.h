@@ -21,4 +21,8 @@ int32_t sqrt_fix(int32_t Y);
 uint32_t icbrt64(uint64_t y);
 int32_t cbrt_fix(int32_t Y);
 
+// conversion real <-> fixed point (the scaling by SCALE is done here)
+int32_t to_fix(double y);
+double  from_fix(int32_t X);
+
 #endif

@@ -96,6 +96,17 @@ uint32_t icbrt64(uint64_t y)
    }
 }
 
+/* ---------------------------------------------------------------------
+ * Conversion between real numbers and fixed point (Y = y*SCALE)
+ * ------------------------------------------------------------------- */
+int32_t to_fix(double y)                    // real -> fixed point (rounded)
+{if (y<0) return((int32_t)(y*SCALE-0.5));
+ return((int32_t)(y*SCALE+0.5));
+}
+
+double from_fix(int32_t X)                  // fixed point -> real
+{return((double)X/SCALE);}
+
 int32_t cbrt_fix(int32_t Y)       // cubic root is defined for negative values
 {uint64_t a;
  if (Y<0) {a=(uint64_t)(-(int64_t)Y); return(-(int32_t)icbrt64(a*SCALE*SCALE));}
