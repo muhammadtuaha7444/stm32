@@ -8,6 +8,10 @@
 #   make term     open the board UART (115200 bauds)
 #   make qemu-gdb + make gdb   debug in QEMU (2 terminals)
 #   make clean
+# Lab 8 (Newton fractal z^3 = 1, complex fixed point):
+#   make lab8     build lab8_qemu.bin and lab8.bin
+#   make qemu8    run the Lab 8 map in QEMU
+#   make flash8   program the board with lab8.bin
 
 LIB    = $(HOME)/Microcontrollers/Firmware/libs/libopencm3
 CC     = arm-none-eabi-gcc
@@ -36,6 +40,14 @@ lab6.elf: main_stm32.c roots.c roots.h ../uart_f1.c
 lab6_qemu.elf: main_stm32.c roots.c roots.h ../uart_f1.c
 	$(CC) $(CFLAGS) -DQEMU -o $@ main_stm32.c roots.c ../uart_f1.c $(LDFLAGS) $(LDLIBS)
 
+lab8.elf: main_lab8.c roots.c roots.h ../uart_f1.c
+	$(CC) $(CFLAGS) -o $@ main_lab8.c roots.c ../uart_f1.c $(LDFLAGS) $(LDLIBS)
+
+lab8_qemu.elf: main_lab8.c roots.c roots.h ../uart_f1.c
+	$(CC) $(CFLAGS) -DQEMU -o $@ main_lab8.c roots.c ../uart_f1.c $(LDFLAGS) $(LDLIBS)
+
+lab8: lab8_qemu.bin lab8.bin
+
 %.bin: %.elf
 	arm-none-eabi-objcopy -Obinary $< $@
 	arm-none-eabi-size $<
@@ -45,6 +57,10 @@ lab6_qemu.elf: main_stm32.c roots.c roots.h ../uart_f1.c
 qemu: lab6_qemu.bin
 	qemu-system-arm -M stm32vldiscovery -nographic -monitor none \
 	  -serial stdio -icount shift=0 -kernel lab6_qemu.bin
+
+qemu8: lab8_qemu.bin
+	qemu-system-arm -M stm32vldiscovery -nographic -monitor none \
+	  -serial stdio -kernel lab8_qemu.bin
 
 qemu-gdb: lab6_qemu.bin
 	qemu-system-arm -M stm32vldiscovery -nographic -monitor none \
@@ -71,10 +87,13 @@ size: $(SIZE_ELFS) lab6.elf
 flash: lab6.bin
 	stm32flash -w lab6.bin -v -g 0x0 $(PORT)
 
+flash8: lab8.bin
+	stm32flash -w lab8.bin -v -g 0x0 $(PORT)
+
 term:
 	minicom -D $(PORT) -b 115200
 
 clean:
 	rm -f *.elf *.bin *.o test_pc
 
-.PHONY: all test qemu qemu-gdb gdb size flash term clean
+.PHONY: all test qemu qemu-gdb gdb size flash term clean lab8 qemu8 flash8
