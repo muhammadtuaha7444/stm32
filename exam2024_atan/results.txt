@@ -1,0 +1,62 @@
+Lyons            : max error 0.00491 rad
+polyfit order 3  : max error 0.00204 rad, round(p*1000) = [-61 -197 1044 -2]
+polyfit order 4  : max error 0.00022 rad, round(p*1000) = [141 -343 -16 1004 -0]
+polyfit order 5  : max error 0.00005 rad, round(p*1000) = [-54 276 -463 28 998 0]
+   x   poly  lyons  atan(x)   | official: poly  lyons
+   0     -2      0      0.0   |             -2      0
+ 100    100     99     99.7   |            101     97
+ 200    198    197    197.4   |            199    189
+ 300    292    292    291.5   |            294    276
+ 400    380    382    380.5   |            383    359
+ 500    463    467    463.6   |            468    438
+ 600    541    544    540.4   |            547    513
+ 700    611    615    610.7   |            618    585
+ 800    676    677    674.7   |            683    653
+ 900    735    733    732.8   |            738    718
+1000    784    780    785.4   |            784    780
+max error (x1e-3 rad) for x = 0..1: poly 2.2  lyons 5.5  |  official poly 9.1  lyons 27.7
+== QEMU
+
+x  poly  lyons (x1000)
+0 -2 0
+100 100 99
+200 198 197
+300 292 292
+400 380 382
+500 463 467
+600 541 544
+700 611 615
+800 676 677
+900 735 733
+1000 784 780
+time per call (instructions):
+  empty loop  4
+  atan_poly   229
+  atan_lyons  152
+  newlib atan 2240
+done
+== size
+without newlib atan: text = 6276 bytes
+with    newlib atan: text = 11400 bytes
+== gdb
+reset_handler () at ../../cm3/vector.c:67
+Breakpoint 1 at 0x80013f8: file ../../../../../../../../newlib/libm/math/s_atan.c, line 130.
+Breakpoint 1, atan (x=0) at ../../../../../../../../newlib/libm/math/s_atan.c:130
+#0  atan (x=0) at ../../../../../../../../newlib/libm/math/s_atan.c:130
+#1  0x080002f2 in main () at main_stm32.c:75
+atan in section .text
+=> 0x80013f8 <atan>:	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
+   0x80013fc <atan+4>:	ldr	r7, [pc, #728]	; (0x80016d8 <atan+736>)
+   0x80013fe <atan+6>:	bic.w	r6, r1, #2147483648	; 0x80000000
+   0x8001402 <atan+10>:	cmp	r6, r7
+   0x8001404 <atan+12>:	mov	r4, r0
+   0x8001406 <atan+14>:	mov	r5, r1
+[Inferior 1 (process 1) killed]
+== calls on the atan line
+ 80002d4:	f001 f80a 	bl	80012ec <systick_get_value>
+ 80002e0:	f002 f8a0 	bl	8002424 <__aeabi_i2f>
+ 80002e6:	f002 f9a5 	bl	8002634 <__aeabi_fdiv>
+ 80002ea:	f001 fc9f 	bl	8001c2c <__aeabi_f2d>
+ 80002ee:	f001 f883 	bl	80013f8 <atan>
+ 80002f2:	f001 ff8d 	bl	8002210 <__aeabi_d2f>
+ 8000300:	f000 fff4 	bl	80012ec <systick_get_value>

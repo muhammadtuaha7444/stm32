@@ -1,0 +1,22 @@
+Check input "123456789" (crccalc catalogue values):
+CRC-32/CKSUM  init 0, xorout 1s    0x765E7680  expected 0x765E7680  OK
+CRC-32/MPEG-2 init 1s              0x0376E6E7  expected 0x0376E6E7  OK
+CRC-32/BZIP2  init 1s, xorout 1s   0xFC891918  expected 0xFC891918  OK
+CRC-32 (reflected, zip)            0xCBF43926  expected 0xCBF43926  OK
+
+Message bytes 00 01 02 03:
+  MPEG-2 0x6B6DC92A   BZIP2 0x949236D5   CKSUM 0x5396EBAE   CRC-32 0x8BB98613
+
+STM32 CRC unit (model), one word written in CRC_DR:
+  CRC_DR = 0x00010203 -> 0x6B6DC92A  (= MPEG-2 of bytes 00 01 02 03)
+  *(uint32_t *)msg = 0x03020100 (little endian) -> 0x76DBF7C7  (= MPEG-2 of 03 02 01 00)
+
+Official solution bytes 01 02 03 04: BZIP2 0x86C8C832 (official: 0x86C8C832)
+== QEMU
+
+CRC of the word 0x00010203:
+  hardware: 0x00000000
+  software: 0x6B6DC92A   (MPEG-2, expected 0x6B6DC92A)
+hardware CRC: 22
+software CRC: 237 instructions per CRC
+done

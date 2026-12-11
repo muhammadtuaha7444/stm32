@@ -1,0 +1,26 @@
+Q2: sum of 10 x 4095 = 40950 (fits an unsigned short, max 65535)
+Q3: 0.1 V display: 0 errors, worst truncation 0.9999 digit (< 1)
+Q3: 1 mV display : 0 errors, worst truncation 0.9998 digit (< 1)
+    full scale 40950 -> 1.2 V and 1249 mV
+    (the official w/4096 would give 9 -> 0.9 V: 25% too low)
+Q4: w=200 -> 25 C, w=-80 -> -10 C
+Q5: s=0xABC -> register 0x30 = 0xABC0
+Q8: reg=0x0008 -> action1
+Q8: reg=0x0007 -> action2
+
+== make given
+function1.c: In function ‘main’:
+function1.c:7:3: warning: implicit declaration of function ‘my_display’ [-Wimplicit-function-declaration]
+    7 | { my_display(message2);          // we want to display "Hello "
+      |   ^~~~~~~~~~
+function2.c: In function ‘my_display’:
+function2.c:2:3: warning: implicit declaration of function ‘puts’ [-Wimplicit-function-declaration]
+    2 | { puts(s);
+      |   ^~~~
+function2.c:1:1: note: include ‘<stdio.h>’ or provide a declaration of ‘puts’
+  +++ |+#include <stdio.h>
+    1 | int my_display(char *s)
+Hello world 
+== make fixed
+48 65 6c 6c 6f 20 00 77 6f 72 6c 64 20 00 00 00 00 00 00 00 
+Hello 

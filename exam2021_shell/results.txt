@@ -1,0 +1,88 @@
+===== PC   shell_float 
+range x (m)       = 100125.656
+height y (m)      = -0.270
+vx (m/s)          = 707.107
+vy (m/s)          = -707.101
+flight time (s)   = 141.345
+===== PC   shell_fixed 
+range x (m)       = 99984.647
+height y (m)      = -0.707
+vx (m/s)          = 707.106
+vy (m/s)          = -707.104
+flight time (s)   = 141.421
+===== QEMU shell_fixed 
+range x (m)       = 99984.647
+height y (m)      = -0.707
+vx (m/s)          = 707.106
+vy (m/s)          = -707.104
+flight time (s)   = 141.421
+done
+===== PC   shell_float DRAG=1
+range x (m)       = 23972.854
+height y (m)      = -0.270
+vx (m/s)          = 64.314
+vy (m/s)          = -707.101
+flight time (s)   = 141.345
+===== PC   shell_fixed DRAG=1
+range x (m)       = 23980.018
+height y (m)      = -0.495
+vx (m/s)          = 64.308
+vy (m/s)          = -707.103
+flight time (s)   = 141.421
+===== QEMU shell_fixed DRAG=1
+range x (m)       = 23980.017
+height y (m)      = -0.494
+vx (m/s)          = 64.307
+vy (m/s)          = -707.103
+flight time (s)   = 141.421
+done
+===== PC   shell_float ACCEL=1
+muzzle vx (m/s)   = 593.970
+muzzle vy (m/s)   = 593.860
+range x (m)       = 70497.641
+height y (m)      = -0.362
+vx (m/s)          = 593.970
+vy (m/s)          = -593.917
+flight time (s)   = 118.735
+===== PC   shell_fixed ACCEL=1
+muzzle vx (m/s)   = 593.964
+muzzle vy (m/s)   = 593.854
+range x (m)       = 70438.360
+height y (m)      = -0.552
+vx (m/s)          = 593.964
+vy (m/s)          = -593.916
+flight time (s)   = 118.788
+===== QEMU shell_fixed ACCEL=1
+muzzle vx (m/s)   = 593.964
+muzzle vy (m/s)   = 593.854
+range x (m)       = 70438.360
+height y (m)      = -0.552
+vx (m/s)          = 593.964
+vy (m/s)          = -593.916
+flight time (s)   = 118.788
+done
+===== PC   shell_float ACCEL=1 DRAG=1
+muzzle vx (m/s)   = 593.840
+muzzle vy (m/s)   = 593.860
+range x (m)       = 20860.086
+height y (m)      = -0.362
+vx (m/s)          = 73.765
+vy (m/s)          = -593.917
+flight time (s)   = 118.735
+===== PC   shell_fixed ACCEL=1 DRAG=1
+muzzle vx (m/s)   = 593.839
+muzzle vy (m/s)   = 593.860
+range x (m)       = 20865.393
+height y (m)      = -0.017
+vx (m/s)          = 73.759
+vy (m/s)          = -593.910
+flight time (s)   = 118.788
+===== QEMU shell_fixed ACCEL=1 DRAG=1
+muzzle vx (m/s)   = 593.839
+muzzle vy (m/s)   = 593.859
+range x (m)       = 20865.392
+height y (m)      = -0.017
+vx (m/s)          = 73.758
+vy (m/s)          = -593.910
+flight time (s)   = 118.788
+done
